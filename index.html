@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCampus Facility Ops</title>
+  <meta name="description" content="Campus facility issue reporting, live ticket tracking, and administrative dispatch portal." />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. PORTAL GATE ==================== -->
+  <section id="portalGateView" class="min-vh-100 d-flex align-items-center py-5 portal-bg">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="brand-emblem mx-auto mb-3">
+          <i class="bi bi-buildings-fill"></i>
+        </div>
+        <h1 class="display-6 fw-bold mb-2">SmartCampus Facility Ops</h1>
+        <p class="text-secondary col-lg-6 mx-auto">
+          Unified campus facility issue reporting, automated department routing, SLA tracking, and administrative dispatch portal.
+        </p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm portal-card p-4">
+            <div class="portal-icon bg-primary-subtle text-primary mb-3">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Student Portal</h4>
+            <p class="text-secondary small mb-4">
+              Report electrical, Wi-Fi, plumbing, or classroom issues, upload photo/video evidence, and track real-time repair stages.
+            </p>
+            <button class="btn btn-primary w-100 mt-auto fw-semibold" id="enterStudentLoginBtn">
+              Continue as Student <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm portal-card p-4">
+            <div class="portal-icon bg-dark-subtle text-dark mb-3">
+              <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Admin Dispatch Hub</h4>
+            <p class="text-secondary small mb-4">
+              Triage campus complaints, assign technicians, monitor SLA breaches &amp; escalations, and review recurring facility analytics.
+            </p>
+            <button class="btn btn-dark w-100 mt-auto fw-semibold" id="enterAdminLoginBtn">
+              Continue as Admin <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. STUDENT LOGIN ==================== -->
+  <section id="studentLoginView" class="min-vh-100 d-none align-items-center py-5 portal-bg">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm p-4">
+            <button type="button" class="btn btn-link text-decoration-none p-0 mb-3 text-start back-to-gate">
+              <i class="bi bi-arrow-left me-1"></i> Back to Portal Selection
+            </button>
+            <h4 class="fw-bold mb-1">Student Sign In</h4>
+            <p class="text-secondary small mb-4">Access your campus facility reporting workspace.</p>
+
+            <form id="studentLoginForm">
+              <div class="mb-3">
+                <label for="studentNameInput" class="form-label small fw-semibold">Full Name</label>
+                <input type="text" class="form-control" id="studentNameInput" value="Alex Rivera" required />
+              </div>
+              <div class="mb-3">
+                <label for="studentRollInput" class="form-label small fw-semibold">Roll Number</label>
+                <input type="text" class="form-control" id="studentRollInput" value="24BAD062" required />
+              </div>
+              <div class="mb-4">
+                <label for="studentEmailInput" class="form-label small fw-semibold">University Email</label>
+                <input type="email" class="form-control" id="studentEmailInput" value="student@university.edu" required />
+              </div>
+              <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Enter Student Portal
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ADMIN LOGIN ==================== -->
+  <section id="adminLoginView" class="min-vh-100 d-none align-items-center py-5 portal-bg">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm p-4">
+            <button type="button" class="btn btn-link text-decoration-none p-0 mb-3 text-start back-to-gate">
+              <i class="bi bi-arrow-left me-1"></i> Back to Portal Selection
+            </button>
+            <h4 class="fw-bold mb-1">Facilities Admin Sign In</h4>
+            <p class="text-secondary small mb-4">Sign in to manage campus dispatch &amp; escalations.</p>
+
+            <form id="adminLoginForm">
+              <div class="mb-3">
+                <label for="adminStaffIdInput" class="form-label small fw-semibold">Staff ID</label>
+                <input type="text" class="form-control" id="adminStaffIdInput" value="ADM-8801" required />
+              </div>
+              <div class="mb-3">
+                <label for="adminEmailInput" class="form-label small fw-semibold">Official Email</label>
+                <input type="email" class="form-control" id="adminEmailInput" value="admin.facilities@university.edu" required />
+              </div>
+              <div class="mb-4">
+                <label for="adminPassInput" class="form-label small fw-semibold">Access Passcode</label>
+                <input type="password" class="form-control" id="adminPassInput" value="admin123" required />
+              </div>
+              <button type="submit" class="btn btn-dark w-100 fw-semibold">
+                <i class="bi bi-shield-check me-1"></i> Enter Admin Dispatch Hub
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. MAIN APPLICATION ==================== -->
+  <div id="mainAppView" class="d-none min-vh-100 flex-column">
+    <!-- Top Header / Navbar -->
+    <header class="navbar navbar-expand-lg sticky-top border-bottom app-navbar">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+          <span class="brand-mini"><i class="bi bi-buildings-fill"></i></span>
+          <span>SmartCampus</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbarContent">
+          <!-- Student Navigation Tabs -->
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1 d-none" id="navStudentTabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-section="sec-student-dashboard">
+                <i class="bi bi-grid-1x2 me-1"></i> Dashboard
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-section="sec-student-report">
+                <i class="bi bi-plus-circle me-1"></i> Report Issue
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-section="sec-student-issues">
+                <i class="bi bi-card-checklist me-1"></i> My Issues
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-section="sec-student-map">
+                <i class="bi bi-geo-alt me-1"></i> Campus Map
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link position-relative" data-section="sec-student-alerts">
+                <i class="bi bi-bell me-1"></i> Alerts
+                <span class="badge rounded-pill text-bg-danger ms-1 d-none" id="navAlertCount">0</span>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Admin Navigation Tabs -->
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1 d-none" id="navAdminTabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-section="sec-admin-dashboard">
+                <i class="bi bi-speedometer2 me-1"></i> Dispatch Queue
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-section="sec-admin-departments">
+                <i class="bi bi-diagram-3 me-1"></i> Departments &amp; SLA
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-section="sec-admin-analytics">
+                <i class="bi bi-graph-up-arrow me-1"></i> Recurring Issues
+              </button>
+            </li>
+          </ul>
+
+          <!-- Right User Controls -->
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <button class="btn btn-outline-secondary btn-sm" id="themeToggleBtn" title="Toggle Dark/Light Theme">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+            </button>
+            <div class="d-flex align-items-center gap-2 px-2 py-1 rounded border bg-body-tertiary">
+              <i class="bi bi-person-circle text-primary"></i>
+              <div class="lh-1">
+                <div class="small fw-semibold" id="navUserName">User</div>
+                <div class="text-secondary" style="font-size: 0.7rem;" id="navUserBadge">Role</div>
+              </div>
+            </div>
+            <button class="btn btn-outline-danger btn-sm" id="logoutBtn" title="Switch Portal / Logout">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="container py-4 flex-grow-1">
+
+      <!-- ============ STUDENT: DASHBOARD ============ -->
+      <section id="sec-student-dashboard" class="app-section">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Welcome back, <span id="dashStudentName">Alex Rivera</span></h2>
+            <p class="text-secondary small mb-0">Track your facility tickets or submit a new maintenance report.</p>
+          </div>
+          <button class="btn btn-primary fw-semibold" id="quickReportBtn">
+            <i class="bi bi-plus-lg me-1"></i> Report New Issue
+          </button>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="row g-3 mb-4" id="studentKpiRow"></div>
+
+        <!-- Quick Categories & Recent Tickets -->
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title fw-bold mb-3">Quick Report by Category</h5>
+                <div class="row g-2" id="quickCategoryGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="card-title fw-bold mb-0">Recent Tickets</h5>
+                  <button class="btn btn-sm btn-link text-decoration-none p-0" id="viewAllMyIssuesBtn">View all</button>
+                </div>
+                <div id="studentRecentList" class="vstack gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STUDENT: REPORT ISSUE ============ -->
+      <section id="sec-student-report" class="app-section d-none">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-4">
+                <h2 class="h4 fw-bold mb-1">Report a Facility Issue</h2>
+                <p class="text-secondary small mb-4">
+                  Your report is automatically routed to the responsible department and assigned an SLA target.
+                </p>
+
+                <form id="reportIssueForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="issueTitle" class="form-label fw-semibold small">Issue Title *</label>
+                      <input type="text" class="form-control" id="issueTitle" placeholder="e.g., Ceiling fan motor sparking in Room 204" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="issueCategory" class="form-label fw-semibold small">Category *</label>
+                      <select class="form-select" id="issueCategory" required></select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="issueUrgency" class="form-label fw-semibold small">Urgency Level *</label>
+                      <select class="form-select" id="issueUrgency" required>
+                        <option value="low">Low — Minor inconvenience</option>
+                        <option value="medium" selected>Medium — Needs attention soon</option>
+                        <option value="high">High — Disrupts classes or hostel</option>
+                        <option value="critical">Critical — Safety or fire hazard</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="issueBuilding" class="form-label fw-semibold small">Campus Building *</label>
+                      <select class="form-select" id="issueBuilding" required></select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="issueRoom" class="form-label fw-semibold small">Room / Floor / Landmark *</label>
+                      <input type="text" class="form-control" id="issueRoom" placeholder="e.g., Block A — Room 204" required />
+                    </div>
+
+                    <!-- Auto-Routing Preview Banner -->
+                    <div class="col-12">
+                      <div class="alert alert-info mb-0 py-2 px-3 small d-flex align-items-center gap-2" id="autoRoutingPreview">
+                        <i class="bi bi-signpost-split-fill fs-5"></i>
+                        <span>Auto-routing preview will appear here.</span>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="issueDescription" class="form-label fw-semibold small">Detailed Description *</label>
+                      <textarea class="form-control" id="issueDescription" rows="3" placeholder="Describe what happened, when it started, and any safety hazards..." required></textarea>
+                    </div>
+
+                    <!-- Semantic Media Upload Inputs -->
+                    <div class="col-md-6">
+                      <label for="issuePhoto" class="form-label fw-semibold small">
+                        <i class="bi bi-camera me-1"></i> Photo Evidence (Optional)
+                      </label>
+                      <input type="file" class="form-control form-control-sm" id="issuePhoto" accept="image/*" />
+                      <img id="photoPreview" class="img-thumbnail mt-2 d-none" alt="Selected issue evidence preview" style="max-height: 150px;" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="issueMedia" class="form-label fw-semibold small">
+                        <i class="bi bi-film me-1"></i> Video / Audio Clip (Optional)
+                      </label>
+                      <input type="file" class="form-control form-control-sm" id="issueMedia" accept="video/*,audio/*" />
+                      <video id="videoPreview" controls class="w-100 rounded mt-2 d-none" style="max-height: 150px;"></video>
+                      <audio id="audioPreview" controls class="w-100 mt-2 d-none"></audio>
+                    </div>
+
+                    <div class="col-12 pt-2 d-flex justify-content-end gap-2">
+                      <button type="reset" class="btn btn-outline-secondary" id="resetReportFormBtn">Reset</button>
+                      <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                        <i class="bi bi-send-fill me-1"></i> Submit Complaint
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STUDENT: MY ISSUES ============ -->
+      <section id="sec-student-issues" class="app-section d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">My Reported Issues</h2>
+            <p class="text-secondary small mb-0">Filter and inspect live repair progress across all your tickets.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <input type="search" class="form-control form-control-sm" id="studentSearchInput" placeholder="Search ticket ID or title..." style="width: 220px;" />
+            <select class="form-select form-select-sm" id="studentStatusFilter" style="width: 160px;">
+              <option value="ALL">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Acknowledged">Acknowledged</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Escalated">Escalated</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-3" id="studentIssuesGrid"></div>
+      </section>
+
+      <!-- ============ STUDENT: CAMPUS MAP ============ -->
+      <section id="sec-student-map" class="app-section d-none">
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Campus Facility Zones Map</h2>
+          <p class="text-secondary small mb-0">Select any campus building to inspect active facility tickets in that block.</p>
+        </div>
+
+        <div class="row g-3 mb-4" id="campusMapGrid"></div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3" id="selectedBuildingHeading">All Building Tickets</h5>
+            <div id="buildingTicketList" class="vstack gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STUDENT: ALERTS ============ -->
+      <section id="sec-student-alerts" class="app-section d-none">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Notifications &amp; Campus Alerts</h2>
+            <p class="text-secondary small mb-0">Status updates, escalations, and maintenance notices.</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" id="markAllReadBtn">
+            <i class="bi bi-check2-all me-1"></i> Mark All Read
+          </button>
+        </div>
+        <div id="alertsList" class="vstack gap-2"></div>
+      </section>
+
+      <!-- ============ ADMIN: DISPATCH DASHBOARD ============ -->
+      <section id="sec-admin-dashboard" class="app-section d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Admin Dispatch Command Center</h2>
+            <p class="text-secondary small mb-0">Triage complaints, update statuses, assign technicians, and manage SLA escalations.</p>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" id="resetDemoDataBtn">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Demo Data
+          </button>
+        </div>
+
+        <!-- Admin KPI Row -->
+        <div class="row g-3 mb-4" id="adminKpiRow"></div>
+
+        <!-- Filters -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-4">
+                <input type="search" class="form-control form-control-sm" id="adminSearchInput" placeholder="Search ID, title, student, or building..." />
+              </div>
+              <div class="col-md-3">
+                <select class="form-select form-select-sm" id="adminCategoryFilter">
+                  <option value="ALL">All Categories</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select class="form-select form-select-sm" id="adminStatusFilter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Acknowledged">Acknowledged</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Escalated">Escalated</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <select class="form-select form-select-sm" id="adminUrgencyFilter">
+                  <option value="ALL">All Urgencies</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tickets Table -->
+        <div class="card border-0 shadow-sm">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Issue &amp; Location</th>
+                  <th>Category</th>
+                  <th>Urgency</th>
+                  <th>Status &amp; Progress</th>
+                  <th>Assigned Unit</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTicketsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ADMIN: DEPARTMENTS & SLA ============ -->
+      <section id="sec-admin-departments" class="app-section d-none">
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Campus Departments &amp; SLA Routing Matrix</h2>
+          <p class="text-secondary small mb-0">Automated routing rules, HOD escalation contacts, and live workload per wing.</p>
+        </div>
+        <div class="row g-3" id="departmentsGrid"></div>
+      </section>
+
+      <!-- ============ ADMIN: RECURRING ANALYTICS ============ -->
+      <section id="sec-admin-analytics" class="app-section d-none">
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Recurring Problem Clusters</h2>
+          <p class="text-secondary small mb-0">Chronic facility fault hotspots with root-cause diagnosis and preventative maintenance recommendations.</p>
+        </div>
+        <div class="row g-3" id="recurringClustersGrid"></div>
+      </section>
+
+    </main>
+
+    <footer class="border-top py-3 text-center text-secondary small bg-body-tertiary">
+      <div class="container">
+        SmartCampus Facility Ops &bull; Frontend Edition (HTML5, CSS3, Bootstrap 5, Vanilla ES6 JS)
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: TICKET DETAILS ==================== -->
+  <div class="modal fade" id="ticketDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="badge text-bg-primary me-2" id="detailTicketId">CMP-0000</span>
+            <span id="detailStatusBadge"></span>
+            <h5 class="modal-title fw-bold mt-1" id="detailTitle">Issue Title</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="detailModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN MANAGE TICKET ==================== -->
+  <div class="modal fade" id="adminManageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="adminUpdateForm">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Manage Ticket <span id="manageTicketIdLabel" class="text-primary"></span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="manageTicketId" />
+
+            <div class="mb-3">
+              <label for="manageStatus" class="form-label small fw-semibold">Update Status</label>
+              <select class="form-select" id="manageStatus" required>
+                <option value="Submitted">Submitted</option>
+                <option value="Acknowledged">Acknowledged</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Escalated">Escalated</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="manageTechName" class="form-label small fw-semibold">Assigned Technician</label>
+              <input type="text" class="form-control" id="manageTechName" placeholder="e.g., Eng. Ramesh Kumar" />
+            </div>
+
+            <div class="mb-3">
+              <label for="manageProgress" class="form-label small fw-semibold">
+                Completion Progress: <span id="manageProgressVal">50</span>%
+              </label>
+              <input type="range" class="form-range" min="0" max="100" step="5" id="manageProgress" />
+            </div>
+
+            <div class="mb-3">
+              <label for="manageOfficialNote" class="form-label small fw-semibold">Official Dispatch / Resolution Note</label>
+              <textarea class="form-control" id="manageOfficialNote" rows="3" placeholder="Enter technician findings or resolution details..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-outline-danger btn-sm" id="deleteTicketBtn">
+              <i class="bi bi-trash me-1"></i> Delete
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary fw-semibold">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="appToastMsg">Action completed.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
